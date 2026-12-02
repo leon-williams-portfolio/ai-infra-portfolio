@@ -14,7 +14,7 @@ Then visit <http://localhost:8000>. A local server is recommended because the si
 
 ## Update project cards
 
-Edit the `projects` array near the top of `assets/js/main.js`. Each entry has an `id`, `title`, `description`, up to three `tags`, `status` (`Planned`, `In Progress`, or `Live`), and links for `caseStudy`, `github`, and `video`. Use a real URL when available; leave `#` for a link that is not ready. The card renderer marks unavailable links and safely creates text content.
+Edit the `projects` array near the top of `assets/js/main.js`. Each entry has an `id`, `title`, `description`, up to three `tags`, `status` (`Planned`, `In Progress`, or `Live`), a `featured` boolean, an integer `order`, and links for `caseStudy`, `github`, and `video`. Featured projects (`featured: true`) render first in the larger two-column Featured Work grid; supporting projects render in the three-column Supporting Projects grid. The `order` field controls display order across both tiers. Use a real URL when available; leave `#` for a link that is not ready. The card renderer marks unavailable links and safely creates text content.
 
 ## Personalize before launch
 

@@ -1,15 +1,15 @@
 /* Update project titles, descriptions, statuses and URLs here. */
 const projects = [
-  { id: "p1", title: "Power-Ready Site Diligence Framework", description: "A repeatable first-pass checklist for screening land against power realities.", tags: ["Diligence", "Power", "Framework"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "p2", title: "Time-to-Power Atlas", description: "Interconnection queues and large-load rules by region.", tags: ["Power", "Research", "Atlas"], status: "Planned", caseStudy: "/projects/time-to-power-atlas.html", github: "#", video: "#" },
-  { id: "p3", title: "PowerParcel", description: "A Central Washington data center site screener.", tags: ["Site selection", "Washington", "Tool"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "p4", title: "Quincy Powered-Land Investment Memo", description: "An investor’s view of powered-land potential near Quincy.", tags: ["Investment memo", "Quincy", "Land"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "p5", title: "Data Center Capital Stack Modeler", description: "Compare capital structures for data center development.", tags: ["Finance", "Model", "Development"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "p6", title: "Large-Load Rules Agent", description: "A human-verified guide to large-load rules and requirements.", tags: ["AI agent", "Policy", "Verification"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "p7", title: "Community Acceptance Risk Monitor", description: "Track local signals that shape project acceptance.", tags: ["Community", "Risk", "Monitoring"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "p8", title: "Flexible-Load Value Calculator", description: "Estimate the value of shifting compute around grid constraints.", tags: ["Energy", "Compute", "Calculator"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "p9", title: "Ground vs. Orbit Compute Cost Brief", description: "Compare cost drivers for terrestrial and orbital compute.", tags: ["Research", "Compute", "Cost"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" },
-  { id: "capstone", title: "Powered Land Thesis: Central Washington 2027–2030", description: "A thesis on where powered land could create durable value.", tags: ["Capstone", "Strategy", "Washington"], status: "Planned", caseStudy: "/projects/project-template.html", github: "#", video: "#" }
+  { id: "f1", title: "Approval Risk & Entitlement Engine", description: "Estimates approval odds and timelines by jurisdiction, and ranks the levers that accelerate board and permit approvals.", tags: ["Entitlements", "Community", "Policy"], status: "Planned", featured: true, order: 1, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "f2", title: "Power-Adjusted Land Value Pricer", description: "Prices land and option terms based on when a site will actually get power, approval timing, and tariff obligations.", tags: ["Underwriting", "Power", "Real Options"], status: "Planned", featured: true, order: 2, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "f3", title: "Tariff-to-Pro-Forma Engine", description: "Converts large-load utility tariff terms into dollar obligations and collateral requirements inside a project model.", tags: ["Utilities", "Finance", "AI + Verification"], status: "Planned", featured: true, order: 3, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "f4", title: "Quincy Powered-Land Memo", description: "Investment-committee case study: what the model recommends for a Grant County, WA site, and why.", tags: ["Case Study", "Central Washington", "Deal Structure"], status: "Planned", featured: true, order: 4, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "s1", title: "Time-to-Power Atlas", description: "Interconnection queues and large-load rules by region; feeds the pricer's power-timing assumptions.", tags: ["Power", "Research", "Atlas"], status: "Planned", featured: false, order: 5, caseStudy: "/projects/time-to-power-atlas.html", github: "#", video: "#" },
+  { id: "s2", title: "PowerParcel", description: "Central Washington site screener: transmission, substations, flood, wetlands, zoning.", tags: ["Site selection", "Washington", "Tool"], status: "Planned", featured: false, order: 6, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "s3", title: "Capital Stack Modeler", description: "Phased data center development financing; the pricer's finance module.", tags: ["Finance", "Model", "Development"], status: "Planned", featured: false, order: 7, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "s4", title: "Flex Value Split", description: "Who captures the value of flexible load: landlord, tenant, or ratepayers.", tags: ["Energy", "Compute", "Value"], status: "Planned", featured: false, order: 8, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "s5", title: "Ground vs. Orbit", description: "Terrestrial vs. orbital compute economics through a time-to-power lens.", tags: ["Research", "Compute", "Cost"], status: "Planned", featured: false, order: 9, caseStudy: "/projects/project-template.html", github: "#", video: "#" },
+  { id: "s6", title: "Capstone: Powered Land Thesis", description: "Central Washington 2027–2030, tying the projects into one investment view.", tags: ["Capstone", "Strategy", "Washington"], status: "Planned", featured: false, order: 10, caseStudy: "/projects/project-template.html", github: "#", video: "#" }
 ];
 
 function safeUrl(value) {
@@ -18,10 +18,7 @@ function safeUrl(value) {
   catch { return "#"; }
 }
 
-function renderProjects() {
-  const grid = document.querySelector("#project-grid");
-  if (!grid) return;
-  grid.replaceChildren(...projects.map((project) => {
+function createProjectCard(project) {
     const card = document.createElement("article"); card.className = "project-card";
     const top = document.createElement("div"); top.className = "project-card-top";
     const id = document.createElement("span"); id.className = "project-id"; id.textContent = project.id.toUpperCase();
@@ -39,7 +36,17 @@ function renderProjects() {
       links.append(a);
     });
     card.append(top, heading, description, tags, links); return card;
-  }));
+}
+
+function renderProjects() {
+  const featuredGrid = document.querySelector("#featured-project-grid");
+  const supportingGrid = document.querySelector("#supporting-project-grid");
+  if (!featuredGrid || !supportingGrid) return;
+  const orderedProjects = [...projects].sort((a, b) => a.order - b.order);
+  const featured = orderedProjects.filter((project) => project.featured);
+  const supporting = orderedProjects.filter((project) => !project.featured);
+  featuredGrid.replaceChildren(...featured.map(createProjectCard));
+  supportingGrid.replaceChildren(...supporting.map(createProjectCard));
 }
 
 function initTheme() {
